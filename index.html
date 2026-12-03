@@ -1,0 +1,486 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>  <html lang="es">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<meta name="theme-color" content="#050817">  
+<title>Un Encuentro con Dios</title>  <style>  
+* {  
+    margin: 0;  
+    padding: 0;  
+    box-sizing: border-box;  
+}  
+  
+body {  
+    font-family: Georgia, serif;  
+    background: #050817;  
+    color: white;  
+    overflow-x: hidden;  
+}  
+  
+section {  
+    min-height: 100vh;  
+    padding: 35px 20px;  
+    display: flex;  
+    flex-direction: column;  
+    justify-content: center;  
+    align-items: center;  
+    text-align: center;  
+}  
+  
+h1 {  
+    color: #e7c77b;  
+    font-size: 32px;  
+    margin-bottom: 20px;  
+}  
+  
+h2 {  
+    color: #e7c77b;  
+    margin-bottom: 18px;  
+}  
+  
+p {  
+    line-height: 1.8;  
+    max-width: 650px;  
+    margin-bottom: 20px;  
+    color: #e4e6ef;  
+}  
+  
+button {  
+    padding: 15px 25px;  
+    border: 1px solid #e7c77b;  
+    border-radius: 30px;  
+    background: linear-gradient(135deg,#9d752d,#e7c77b);  
+    color: #10101a;  
+    font-size: 15px;  
+    font-weight: bold;  
+    cursor: pointer;  
+    margin: 10px;  
+    transition: .3s;  
+}  
+  
+button:active {  
+    transform: scale(.94);  
+}  
+  
+.hidden {  
+    display: none !important;  
+}  
+  
+/* PUERTAS */  
+  
+#entrada {  
+    background:  
+    linear-gradient(#05081755,#05081799),  
+    url("https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200")  
+    center/cover;  
+}  
+  
+.puertas {  
+    display: flex;  
+    width: 90%;  
+    max-width: 420px;  
+    height: 390px;  
+    perspective: 1000px;  
+    margin: 25px auto;  
+}  
+  
+.puerta {  
+    width: 50%;  
+    height: 100%;  
+    background: linear-gradient(90deg,#604016,#d2a44e,#74501d);  
+    border: 4px solid #e9cb81;  
+    box-shadow: 0 0 30px #d6ae5c;  
+    transition: transform 2s ease;  
+    position: relative;  
+}  
+  
+.puerta:first-child {  
+    transform-origin: left;  
+}  
+  
+.puerta:last-child {  
+    transform-origin: right;  
+}  
+  
+.puerta::after {  
+    content: "✝";  
+    position: absolute;  
+    top: 35%;  
+    left: 50%;  
+    transform: translate(-50%,-50%);  
+    font-size: 75px;  
+    color: #fff0bd;  
+}  
+  
+.puertas.abiertas .puerta:first-child {  
+    transform: rotateY(-110deg);  
+}  
+  
+.puertas.abiertas .puerta:last-child {  
+    transform: rotateY(110deg);  
+}  
+  
+/* CIELO */  
+  
+#cielo {  
+    position: relative;  
+    overflow: hidden;  
+    background:  
+    radial-gradient(ellipse at 50% 100%,#243b70,#080e27 55%,#02040d);  
+}  
+  
+#estrellas {  
+    position: absolute;  
+    inset: 0;  
+    pointer-events: none;  
+}  
+  
+.estrellita {  
+    position: absolute;  
+    background: white;  
+    border-radius: 50%;  
+    width: 2px;  
+    height: 2px;  
+    animation: brillar 2s infinite alternate;  
+}  
+  
+@keyframes brillar {  
+    from {opacity: .2; transform: scale(.7);}  
+    to {opacity: 1; transform: scale(1.5);}  
+}  
+  
+.contenido {  
+    z-index: 2;  
+    position: relative;  
+    width: 100%;  
+    max-width: 650px;  
+}  
+  
+textarea {  
+    width: 100%;  
+    min-height: 140px;  
+    padding: 18px;  
+    background: #111b35;  
+    border: 1px solid #d9b96e;  
+    border-radius: 15px;  
+    color: white;  
+    font-size: 16px;  
+    resize: vertical;  
+    outline: none;  
+}  
+  
+textarea::placeholder {  
+    color: #b6b9c9;  
+}  
+  
+#estrellaMensaje {  
+    font-size: 60px;  
+    color: #ffe9a6;  
+    text-shadow: 0 0 25px gold;  
+    opacity: 0;  
+}  
+  
+#estrellaMensaje.animar {  
+    animation: subir 3s forwards;  
+}  
+  
+@keyframes subir {  
+    0% {  
+        opacity: 0;  
+        transform: translateY(150px) scale(.3);  
+    }  
+    60% {  
+        opacity: 1;  
+        transform: translateY(-30px) scale(1.5);  
+    }  
+    100% {  
+        opacity: 1;  
+        transform: translateY(-80px) scale(1);  
+    }  
+}  
+  
+#resultado {  
+    display: none;  
+    animation: aparecer 2s;  
+}  
+  
+@keyframes aparecer {  
+    from {opacity: 0; transform: translateY(30px);}  
+    to {opacity: 1; transform: translateY(0);}  
+}  
+  
+/* BOTONES PRINCIPALES */  
+  
+.opciones {  
+    display: grid;  
+    width: 100%;  
+    gap: 15px;  
+    margin-top: 25px;  
+}  
+  
+.opciones button {  
+    width: 100%;  
+    margin: 0;  
+    background: #111c36;  
+    color: #f4d995;  
+    border: 1px solid #b9954c;  
+}  
+  
+.opciones button:hover {  
+    background: #26395f;  
+}  
+  
+/* SECCIONES */  
+  
+#seccion {  
+    background: radial-gradient(circle,#172a50,#050817 75%);  
+}  
+  
+.tarjeta {  
+    background: #101a32;  
+    border: 1px solid #b9954c;  
+    border-radius: 20px;  
+    padding: 25px;  
+    width: 100%;  
+    max-width: 600px;  
+    margin: 15px 0;  
+    box-shadow: 0 0 20px #0008;  
+}  
+  
+.versiculo {  
+    color: #f0d48f;  
+    font-size: 21px;  
+    font-style: italic;  
+}  
+  
+.pie {  
+    margin-top: 35px;  
+    font-size: 12px;  
+    color: #9ba6bd;  
+}  
+</style>  </head>  <body>  <!-- ENTRADA -->  <section id="entrada">  <h1>✝ BIENVENIDO ✝</h1>  <p>  
+Hay momentos en los que necesitamos detenernos  
+y recordar que Dios sigue con nosotros.  
+</p>  <div class="puertas" id="puertas">  
+    <div class="puerta"></div>  
+    <div class="puerta"></div>  
+</div>  <button onclick="abrirPuertas()">  
+ENTRAR AL CIELO  
+</button>  </section>  <!-- CIELO ESTRELLADO -->  <section id="cielo" class="hidden">  <div id="estrellas"></div>  <div class="contenido" id="formulario">  <h1>Un espacio para tu corazón</h1>  <p>  
+No sé qué estás atravesando hoy, pero quiero  
+recordarte que no estás solo.  
+Dios conoce tu corazón y siempre puedes  
+acercarte a Él.  
+</p>  <h2>✨ Escribe aquí lo que sientes ✨</h2>  <p>  
+¿Qué estás pasando hoy?  
+¿Qué hay en tu corazón?  
+¿Qué quisieras expresarle a Dios?  
+</p>  <textarea id="mensaje"  
+placeholder="Escribe aquí lo que estás sintiendo..."></textarea>  <button onclick="enviarMensaje()">  
+ENVIAR AL CIELO ✨  
+</button>  </div>  <div class="contenido hidden" id="animacion">  <div id="estrellaMensaje">★</div>  <p>  
+Tu mensaje ahora forma parte de este cielo.  
+</p>  </div>  <div class="contenido" id="resultado">  <h1>✨ Nunca pierdas la fe ✨</h1>  <p>  
+No importa cuán difícil sea el camino que estás  
+recorriendo. No tienes que tener todas las  
+respuestas hoy.  Dios conoce tus pensamientos, tus preocupaciones
+y todo aquello que guardas en silencio.
+
+No permitas que un día difícil te haga olvidar
+todas las razones que tienes para seguir adelante.
+
+Ten paciencia. Confía. Ora. Sigue caminando.
+
+Aunque hoy no comprendas lo que sucede,
+puedes mantener viva la esperanza.
+
+Tu historia todavía tiene mucho por escribir.
+Y recuerda: Dios no te abandona.
+
+</p>  <h2>¿Qué deseas hacer ahora?</h2>  <div class="opciones">  <button onclick="mostrarSeccion('biblia')">  
+📖 LEER LA BIBLIA  
+</button>  <button onclick="mostrarSeccion('oracion')">  
+🙏 HABLAR CON DIOS  
+</button>  <button onclick="mostrarSeccion('fe')">  
+✨ FORTALECER MI FE  
+</button>  </div>  </div>  </section>  <!-- SECCIONES DE LOS BOTONES -->  <section id="seccion" class="hidden">  <div class="tarjeta" id="biblia">  <h1>📖 Leer la Biblia</h1>  <p class="versiculo">  
+"Todo lo puedo en Cristo que me fortalece."  
+</p>  <p>Filipenses 4:13</p>  <p>  
+Acércate a la Palabra de Dios.  
+Lee, aprende, reflexiona y permite  
+que sus enseñanzas acompañen tu vida.  
+</p>  <p>  
+Descarga la Santa Biblia Reina-Valera desde  
+Play Store y comienza a escudriñar  
+su Palabra y conocer más a Jesús hoy.  
+</p>  <button onclick="abrirBiblia()">  
+DESCARGAR LA BIBLIA  
+</button>  <button onclick="volver()">  
+VOLVER  
+</button>  </div>  <div class="tarjeta hidden" id="oracion">  <h1>🙏 Hablar con Dios</h1>  <p>  
+Bienvenido a este espacio de oración.  
+No necesitas palabras perfectas.  
+Puedes hablar con Dios con sinceridad,  
+tal como eres y como te sientes.  
+</p>  <textarea id="oracionTexto"  
+placeholder="Escribe tu oración aquí..."></textarea>  <button onclick="enviarOracion()">  
+PRESENTAR MI ORACIÓN  
+</button>  <p id="respuestaOracion" class="hidden">  
+Tu oración ha sido presentada a Dios.  
+Mientras esperas su respuesta, puedes  
+comenzar a escudriñar su Palabra.  
+Nunca dejes de confiar en Él.  
+</p>  <button onclick="volver()">  
+VOLVER  
+</button>  </div>  <div class="tarjeta hidden" id="fe">  <h1>✨ Fortalecer mi fe</h1>  <p class="versiculo">  
+"Esforzaos y cobrad ánimo; no temáis,  
+ni tengáis miedo de ellos, porque Jehová  
+tu Dios es el que va contigo;  
+no te dejará, ni te desamparará."  
+</p>  <p>Deuteronomio 31:6</p>  <p>  
+Cada día es una oportunidad para crecer,  
+aprender, perdonar y acercarte más a Dios.  
+No pierdas la esperanza.  
+</p>  <button onclick="volver()">  
+VOLVER  
+</button>  </div>  </section>  <script>  
+  
+// CREAR ESTRELLAS DEL CIELO  
+  
+const fondo = document.getElementById("estrellas");  
+  
+for(let i=0; i<130; i++){  
+  
+    let estrella = document.createElement("div");  
+  
+    estrella.className = "estrellita";  
+  
+    estrella.style.left = Math.random()*100+"%";  
+    estrella.style.top = Math.random()*100+"%";  
+    estrella.style.animationDelay = Math.random()*3+"s";  
+  
+    fondo.appendChild(estrella);  
+}  
+  
+// ABRIR LAS PUERTAS  
+  
+function abrirPuertas(){  
+  
+    document.getElementById("puertas")  
+    .classList.add("abiertas");  
+  
+    setTimeout(()=>{  
+  
+        document.getElementById("entrada")  
+        .classList.add("hidden");  
+  
+        document.getElementById("cielo")  
+        .classList.remove("hidden");  
+  
+    },2000);  
+}  
+  
+// ENVIAR MENSAJE Y CREAR ESTRELLA  
+  
+function enviarMensaje(){  
+  
+    let mensaje = document.getElementById("mensaje");  
+  
+    if(mensaje.value.trim()===""){  
+  
+        alert("Primero escribe lo que sientes.");  
+  
+        return;  
+    }  
+  
+    document.getElementById("formulario")  
+    .classList.add("hidden");  
+  
+    document.getElementById("animacion")  
+    .classList.remove("hidden");  
+  
+    let estrella = document.getElementById("estrellaMensaje");  
+  
+    estrella.classList.add("animar");  
+  
+    setTimeout(()=>{  
+  
+        document.getElementById("animacion")  
+        .classList.add("hidden");  
+  
+        document.getElementById("resultado")  
+        .style.display="block";  
+  
+    },3500);  
+  
+}  
+  
+// MOSTRAR SECCIONES  
+  
+function mostrarSeccion(nombre){  
+  
+    document.getElementById("cielo")  
+    .classList.add("hidden");  
+  
+    document.getElementById("seccion")  
+    .classList.remove("hidden");  
+  
+    document.getElementById("biblia")  
+    .classList.add("hidden");  
+  
+    document.getElementById("oracion")  
+    .classList.add("hidden");  
+  
+    document.getElementById("fe")  
+    .classList.add("hidden");  
+  
+    document.getElementById(nombre)  
+    .classList.remove("hidden");  
+  
+}  
+  
+// VOLVER  
+  
+function volver(){  
+  
+    document.getElementById("seccion")  
+    .classList.add("hidden");  
+  
+    document.getElementById("cielo")  
+    .classList.remove("hidden");  
+  
+}  
+  
+// ORACIÓN  
+  
+function enviarOracion(){  
+  
+    let texto = document.getElementById("oracionTexto");  
+  
+    if(texto.value.trim()===""){  
+  
+        alert("Escribe primero tu oración.");  
+  
+        return;  
+    }  
+  
+    document.getElementById("respuestaOracion")  
+    .classList.remove("hidden");  
+  
+    texto.value="";  
+  
+}  
+  
+// ABRIR PLAY STORE  
+  
+function abrirBiblia(){  
+  
+    window.open(  
+    "https://play.google.com/store/search?q=Biblia%20Reina%20Valera&c=apps",  
+    "_blank"  
+    );  
+  
+}  
+  
+</script>  </body>  
+</html>  
